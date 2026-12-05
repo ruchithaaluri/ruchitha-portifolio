@@ -33,6 +33,7 @@ export interface ShowcaseItem {
   title: string;
   category: Exclude<ProjectCategory, "All">;
   year: string;
+  recruiterTagline: string;
   subtitle: string;
   stack: string[];
   metrics: { value: string; label: string }[];
@@ -58,8 +59,14 @@ export const PROFILE = {
     "B.Tech AI & ML engineer focused on agentic workflows, local-first diagnostics, and full-stack intelligent software. Based in Guntur, Andhra Pradesh.",
   location: "Guntur, AP, India",
   fullLocation: "Guntur, Andhra Pradesh, India",
-  availability: "AI / SWE Internships",
+  availability: "SWE · AI / GenAI · Full-Stack Intern",
   email: "ruchithaaluri4854@gmail.com",
+  targetRoles: [
+    "Software Engineering Intern",
+    "AI / GenAI Engineer Intern",
+    "Full-Stack Developer Intern",
+    "Computer Vision & Applied AI Intern",
+  ],
   socials: [
     { label: "GitHub", href: "https://github.com/ruchithaaluri" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ruchitha-aluri/" },
@@ -153,6 +160,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     title: "LifeOS — Agentic Command Center",
     category: "Agentic AI",
     year: "2026",
+    recruiterTagline: "10 typed MCP tools · ~7s live SSE · TypeScript, React, Express",
     context: "Amazon Developer Hackathon · Build, Ship, Shape",
     subtitle: "Natural-language planning engine that executes multi-step task workflows via MCP.",
     stack: ["TypeScript", "React", "Express.js", "MCP", "Server-Sent Events"],
@@ -175,6 +183,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     title: "Snapdragon LocalOps AI",
     category: "Developer Tools",
     year: "2026",
+    recruiterTagline: "185 automated tests · Offline ONNX CLI · Python, PySide6, SQLite",
     context: "Local-First Diagnostics & Safe Remediation",
     subtitle: "Offline developer diagnostics with ranked root-cause hypotheses and approval-gated fixes.",
     stack: ["Python", "PySide6", "ONNX Runtime", "SQLite", "pytest"],
@@ -197,6 +206,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     title: "Interactive Skill Enhancer",
     category: "Computer Vision",
     year: "2026",
+    recruiterTagline: "68.4% FER-2013 accuracy · 7-class MobileNetV2 · FastAPI, React, Docker",
     context: "Full-Stack Assistive AI & 3D Avatar Platform",
     subtitle: "Adaptive learning platform with facial-expression feedback, voice interaction, and caregiver reports.",
     stack: ["Python", "FastAPI", "React", "MongoDB", "TensorFlow/Keras", "OpenCV", "Docker", "Godot"],
@@ -217,31 +227,33 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   {
     number: "04",
-    title: "Decision Intelligence Core",
-    category: "AI Systems",
+    title: "Computer Vision & Multimodal AI Suite",
+    category: "Computer Vision",
     year: "2026",
-    context: "GitHub Featured · Autonomous Decision Platform",
-    subtitle: "ML anomaly detection, epistemic uncertainty scoring, safety guardrails, and explainable AI.",
-    stack: ["TypeScript", "React", "FastAPI", "Machine Learning", "WebSockets", "Explainable AI"],
+    recruiterTagline: "YOLOv8 · EasyOCR · VQA & Multimodal VLM · Python, Gradio, Streamlit",
+    context: "GitHub Featured · Vision, OCR & VLM Agents",
+    subtitle: "End-to-end computer vision suite covering YOLOv8 object detection, EasyOCR, VQA, and multimodal vision chat.",
+    stack: ["Python", "YOLOv8", "EasyOCR", "OpenCV", "Gradio", "Streamlit", "Vision-Language Models"],
     metrics: [
-      { value: "Real-time", label: "WebSocket observability" },
-      { value: "XAI", label: "Explainable decision engine" },
-      { value: "Audit trails", label: "Human oversight & escalation" },
+      { value: "YOLOv8", label: "Object detection & annotation" },
+      { value: "EasyOCR", label: "Bounding-box text extraction" },
+      { value: "VLM + VQA", label: "Groq & Gemma multimodal agents" },
     ],
     overview:
-      "Built an adaptive decision intelligence platform designed for high-stakes operational environments, pairing anomaly detection and multi-factor confidence estimation with dynamic escalation policies.",
+      "Built a hands-on computer vision and multimodal intelligence suite uniting real-time object detection, OCR text extraction, Visual Question Answering (VQA), and interactive vision-language chat.",
     highlights: [
-      "Combined data quality ingestion scoring, ML anomaly detection, and epistemic uncertainty bounds to prevent overconfident autonomous actions.",
-      "Engineered safety guardrails, Explainable AI (XAI) rationale generation, and continuous feedback-driven model adaptation.",
-      "Built a FastAPI + WebSocket backend paired with a React observability dashboard and full decision audit trails.",
+      "Implemented YOLOv8n object detection (Ultralytics + PIL/Matplotlib) generating bounding-box predictions and annotated output images.",
+      "Built an EasyOCR pipeline extracting text regions with bounding-box coordinates and confidence scores for document and scene images.",
+      "Shipped both a Streamlit VQA agent (Groq Vision API) and a Gradio multimodal chatbot (OpenRouter Gemma) supporting image-grounded natural-language reasoning.",
     ],
-    githubUrl: "https://github.com/ruchithaaluri/Decision_intelligence_core",
+    githubUrl: "https://github.com/ruchithaaluri/Computer_Vision",
   },
   {
     number: "05",
     title: "Voice-Based Concept Understanding Analyzer",
     category: "AI Systems",
     year: "2026",
+    recruiterTagline: "Whisper + Sentence-BERT · Librosa fluency scoring · Python, Streamlit",
     context: "GitHub Featured · Speech & Semantic Evaluation AI",
     subtitle: "Evaluates spoken concept mastery and delivery fluency using Whisper, Sentence-BERT, and Librosa.",
     stack: ["Python", "OpenAI Whisper", "Sentence-BERT", "Librosa", "Streamlit", "PDF Reports"],
@@ -264,6 +276,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     title: "Adaptive Interview AI",
     category: "Agentic AI",
     year: "2026",
+    recruiterTagline: "Adaptive follow-ups · Mastery analytics · TypeScript, React, Express",
     context: "GitHub Featured · Dynamic Technical Interview Agent",
     subtitle: "Personalized AI technical interview platform that adapts difficulty and follow-ups in real time.",
     stack: ["TypeScript", "React", "Express.js", "Vite", "Tailwind CSS", "Recharts"],
@@ -284,8 +297,8 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
 ];
 
 export const CONTACT_TOPICS = [
-  "AI/ML Internship",
-  "SWE Internship",
-  "GenAI Project",
-  "Something else",
+  "SWE Intern",
+  "AI / GenAI Intern",
+  "Full-Stack Intern",
+  "Applied AI / CV Intern",
 ] as const;

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Github, Linkedin, Menu, X } from "lucide-react";
+import { Download, Github, Linkedin, Menu, X } from "lucide-react";
+import resumeAsset from "@/assets/ruchitha-aluri-resume.pdf.asset.json";
 import { PROFILE } from "@/data/portfolio";
 
 const NAV_ITEMS = [
@@ -73,6 +74,14 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-4">
+          <a
+            href={resumeAsset.url}
+            download="Ruchitha_Aluri_Resume.pdf"
+            className="hidden items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary sm:inline-flex"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Resume
+          </a>
           <a
             href={githubUrl}
             target="_blank"

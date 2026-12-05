@@ -43,7 +43,7 @@ function buildResumeInstructions(): string {
     "",
     `Name: ${PROFILE.name}`,
     `Location: ${PROFILE.fullLocation}`,
-    `Seeking: Software Engineering, AI Engineering, or Generative AI internship opportunities`,
+    `Target Roles: ${PROFILE.targetRoles.join(", ")}`,
     `Email: ${PROFILE.email}`,
     `Key Metrics: ${statsText}`,
     "",

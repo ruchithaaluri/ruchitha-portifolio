@@ -1,4 +1,4 @@
-import aboutPortraitAsset from "@/assets/ruchitha-about-portrait.png.asset.json";
+import aboutPortraitAsset from "@/assets/ruchitha-editorial-about.png.asset.json";
 import { HACKATHONS, PROFILE, SKILL_BARS, TECH_STACK, TIMELINE } from "@/data/portfolio";
 
 export function AboutSection() {
@@ -10,11 +10,11 @@ export function AboutSection() {
         </p>
 
         <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
             <div className="overflow-hidden border border-border/70 bg-surface">
               <img
                 src={aboutPortraitAsset.url}
-                alt="Ruchitha Aluri seated at studio desk editorial portrait"
+                alt="Ruchitha Aluri minimalist monochrome studio portrait"
                 className="aspect-[4/5] w-full object-cover object-top grayscale contrast-105"
               />
             </div>

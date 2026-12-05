@@ -83,7 +83,18 @@ function Index() {
                 {PROFILE.heroSummary}
               </p>
 
-              <div className="mt-10 flex flex-wrap items-center gap-6">
+              <div className="mt-6 flex flex-wrap gap-2">
+                {PROFILE.targetRoles.map((role) => (
+                  <span
+                    key={role}
+                    className="border border-border/90 bg-surface/80 px-3 py-1 text-[11px] font-medium tracking-wide text-foreground/90"
+                  >
+                    {role}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-9 flex flex-wrap items-center gap-6">
                 <a
                   href="#about"
                   className="inline-flex items-center justify-center rounded-full bg-elevated px-8 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
@@ -173,13 +184,18 @@ function Index() {
                   key={item.number}
                   type="button"
                   onClick={() => setSelectedItem(item)}
-                  className="group grid w-full grid-cols-[44px_1fr_auto] items-center gap-4 border-b border-border py-8 text-left transition-colors hover:bg-surface/40 sm:grid-cols-[72px_1fr_190px_80px_36px] sm:px-3"
+                  className="group grid w-full cursor-pointer grid-cols-[44px_1fr_auto] items-center gap-4 border-b border-border py-7 text-left transition-colors hover:bg-surface/40 sm:grid-cols-[72px_1fr_170px_72px_36px] sm:px-3"
                 >
                   <span className="text-xs font-medium tabular-nums text-muted-foreground">
                     {item.number}
                   </span>
-                  <span className="text-xl font-semibold tracking-[-0.025em] text-foreground transition-colors group-hover:text-primary sm:text-3xl">
-                    {item.title}
+                  <span className="block">
+                    <span className="block text-xl font-semibold tracking-[-0.025em] text-foreground transition-colors group-hover:text-primary sm:text-3xl">
+                      {item.title}
+                    </span>
+                    <span className="mt-1.5 block text-xs text-muted-foreground sm:text-[13px]">
+                      {item.recruiterTagline}
+                    </span>
                   </span>
                   <span className="hidden text-sm text-muted-foreground sm:block">
                     {item.category}

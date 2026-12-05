@@ -15,6 +15,7 @@ describe("Ruchitha Aluri portfolio data rules", () => {
       expect(item.githubUrl).toMatch(/^https:\/\/github\.com\/ruchithaaluri\//);
       expect(item.title.toLowerCase()).not.toContain("internship");
       expect(item.title.toLowerCase()).not.toContain("adobe unlocked");
+      expect(item.title.toLowerCase()).not.toContain("decision intelligence");
     }
     expect(SHOWCASE_ITEMS[0]?.githubUrl).toBe(
       "https://github.com/ruchithaaluri/lifeos-agentic-command-center",
@@ -24,6 +25,9 @@ describe("Ruchitha Aluri portfolio data rules", () => {
     );
     expect(SHOWCASE_ITEMS[2]?.githubUrl).toBe(
       "https://github.com/ruchithaaluri/interactive-skill-enhancer",
+    );
+    expect(SHOWCASE_ITEMS[3]?.githubUrl).toBe(
+      "https://github.com/ruchithaaluri/Computer_Vision",
     );
   });
 
