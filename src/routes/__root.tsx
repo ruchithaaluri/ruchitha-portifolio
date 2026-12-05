@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -75,22 +76,30 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Ruchitha Aluri — AI & Full-Stack Engineering Portfolio" },
+      {
+        name: "description",
+        content:
+          "Portfolio of Ruchitha Aluri, B.Tech AI & ML engineer building agentic systems, local-first developer diagnostics, and full-stack AI applications.",
+      },
+      { name: "author", content: "Ruchitha Aluri" },
+      { property: "og:title", content: "Ruchitha Aluri — AI & Full-Stack Engineering Portfolio" },
+      {
+        property: "og:description",
+        content:
+          "Agentic AI systems, computer vision pipelines, and full-stack software built by Ruchitha Aluri.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      {
+        rel: "stylesheet",
+        href: "https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -125,6 +134,16 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <Toaster
+        position="bottom-center"
+        toastOptions={{
+          style: {
+            background: "var(--color-surface)",
+            color: "var(--color-foreground)",
+            border: "1px solid var(--color-border)",
+          },
+        }}
+      />
     </QueryClientProvider>
   );
 }

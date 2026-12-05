@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project Architecture
+
+- Keep all portfolio facts, showcase items, and verified profile links in `src/data/portfolio.ts` so UI sections and the AI assistant share one source of truth.
+- Route all "Ask me anything" AI assistant inference through `src/lib/portfolio-chat.functions.ts` (`createServerFn`) calling `src/lib/portfolio-chat.server.ts` with `@lovable.dev/ai-gateway` (`streamResponse`) so server secrets stay out of client bundles.
+- Keep portfolio media and downloadable resume files as Lovable CDN asset pointers under `src/assets/*.asset.json`.
