@@ -50,10 +50,10 @@ function renderFormattedText(text: string): ReactNode[] {
 }
 
 const SUGGESTED_QUESTIONS = [
-  "Tell me about LifeOS",
+  "What projects are in this portfolio?",
   "What is Ruchitha's AI & ML stack?",
-  "Snapdragon LocalOps highlights",
-  "Internship availability & CGPA",
+  "Tell me about LifeOS & LocalOps",
+  "Experience, hackathons & CGPA",
 ];
 
 export function AskAssistant() {
@@ -70,10 +70,14 @@ export function AskAssistant() {
 
   const askFn = useServerFn(sendPortfolioQuestion);
   const listRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (open && listRef.current) {
       listRef.current.scrollTop = listRef.current.scrollHeight;
+    }
+    if (open) {
+      inputRef.current?.focus();
     }
   }, [messages, open, loading]);
 
@@ -107,12 +111,12 @@ export function AskAssistant() {
   };
 
   return (
-    <div className="fixed right-5 bottom-5 z-50 flex flex-col items-end gap-3 sm:right-7 sm:bottom-7">
+    <div className="pointer-events-none fixed right-5 bottom-5 z-[60] flex flex-col items-end gap-3 sm:right-7 sm:bottom-7">
       {open && (
         <div
           role="dialog"
           aria-label="Ask me anything about Ruchitha Aluri"
-          className="flex max-h-[min(540px,calc(100vh-7rem))] w-[min(390px,calc(100vw-2.5rem))] flex-col border border-border bg-surface shadow-2xl"
+          className="pointer-events-auto flex max-h-[min(480px,calc(100vh-8rem))] w-[min(390px,calc(100vw-2.5rem))] flex-col border border-border bg-surface shadow-2xl"
         >
           <div className="flex items-center justify-between border-b border-border px-5 py-4">
             <div className="flex items-center gap-2.5">
@@ -183,6 +187,7 @@ export function AskAssistant() {
               Ask a question
             </label>
             <input
+              ref={inputRef}
               id="assistant-question"
               type="text"
               value={input}
@@ -207,8 +212,11 @@ export function AskAssistant() {
       {!open && (
         <button
           type="button"
-          onClick={() => setOpen(true)}
-          className="border border-border bg-elevated px-3.5 py-1.5 text-xs font-medium text-foreground shadow-md transition-colors hover:border-foreground/50"
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpen(true);
+          }}
+          className="pointer-events-auto cursor-pointer border border-border bg-elevated px-3.5 py-1.5 text-xs font-medium text-foreground shadow-md transition-colors hover:border-foreground/50"
         >
           Ask me anything
         </button>
@@ -216,10 +224,13 @@ export function AskAssistant() {
 
       <button
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen((prev) => !prev);
+        }}
         aria-label={open ? "Close Ask me anything assistant" : "Open Ask me anything assistant"}
         aria-expanded={open}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl transition-transform hover:scale-105 hover:bg-primary-hover"
+        className="pointer-events-auto flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl transition-transform hover:scale-105 hover:bg-primary-hover"
       >
         {open ? <X className="h-5 w-5" /> : <MessageSquare className="h-5 w-5" />}
       </button>

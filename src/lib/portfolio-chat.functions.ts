@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { askPortfolioAssistant } from "./portfolio-chat.server";
 
 const chatInputSchema = z.object({
   messages: z
@@ -17,5 +16,6 @@ const chatInputSchema = z.object({
 export const sendPortfolioQuestion = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => chatInputSchema.parse(input))
   .handler(async ({ data }) => {
+    const { askPortfolioAssistant } = await import("./portfolio-chat.server");
     return askPortfolioAssistant(data.messages);
   });

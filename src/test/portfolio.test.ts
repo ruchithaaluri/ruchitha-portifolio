@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CATEGORIES, PROFILE, SHOWCASE_ITEMS, STATS } from "@/data/portfolio";
+import { CATEGORIES, HACKATHONS, PROFILE, SHOWCASE_ITEMS, STATS } from "@/data/portfolio";
 
 describe("Ruchitha Aluri portfolio data rules", () => {
   it("uses Ruchitha Aluri as the portfolio identity and keeps phone private", () => {
@@ -9,8 +9,13 @@ describe("Ruchitha Aluri portfolio data rules", () => {
     expect(JSON.stringify(PROFILE)).not.toContain("9440328849");
   });
 
-  it("includes all 5 showcase items matching resume projects and highlights", () => {
-    expect(SHOWCASE_ITEMS).toHaveLength(5);
+  it("keeps Projects strictly to 6 real GitHub/resume projects without internships or hackathons", () => {
+    expect(SHOWCASE_ITEMS).toHaveLength(6);
+    for (const item of SHOWCASE_ITEMS) {
+      expect(item.githubUrl).toMatch(/^https:\/\/github\.com\/ruchithaaluri\//);
+      expect(item.title.toLowerCase()).not.toContain("internship");
+      expect(item.title.toLowerCase()).not.toContain("adobe unlocked");
+    }
     expect(SHOWCASE_ITEMS[0]?.githubUrl).toBe(
       "https://github.com/ruchithaaluri/lifeos-agentic-command-center",
     );
@@ -22,7 +27,9 @@ describe("Ruchitha Aluri portfolio data rules", () => {
     );
   });
 
-  it("keeps every showcase item filterable under a declared category and displays real CGPA", () => {
+  it("lists hackathons separately and keeps every project filterable with real CGPA", () => {
+    expect(HACKATHONS.map((h) => h.name)).toContain("Adobe Unlocked Hackathon");
+    expect(HACKATHONS.map((h) => h.name)).toContain("Amazon ML Challenge");
     for (const item of SHOWCASE_ITEMS) {
       expect(CATEGORIES).toContain(item.category);
     }

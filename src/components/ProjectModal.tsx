@@ -122,6 +122,17 @@ export function ProjectModal({ item, onClose }: ProjectModalProps) {
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             )}
+            {item.liveUrl && (
+              <a
+                href={item.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border bg-background px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground"
+              >
+                Live Demo
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            )}
           </div>
         </div>
       </div>

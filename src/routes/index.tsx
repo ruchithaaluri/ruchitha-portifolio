@@ -138,11 +138,11 @@ function Index() {
         <section id="projects" className="border-t border-border/60 bg-background py-24 sm:py-32">
           <div className="mx-auto max-w-7xl px-6 sm:px-10">
             <p className="mb-6 text-xs font-medium tracking-[0.22em] text-primary uppercase">
-              03 — PROJECTS & HIGHLIGHTS
+              03 — PROJECTS I&apos;VE BUILT
             </p>
 
             <h2 className="text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.75rem]">
-              Five builds, real outcomes.
+              Six projects, real results.
             </h2>
 
             <div className="mt-9 flex flex-wrap gap-2.5" role="tablist" aria-label="Filter projects">

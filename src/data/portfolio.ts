@@ -26,7 +26,7 @@ export type ProjectCategory =
   | "Agentic AI"
   | "Developer Tools"
   | "Computer Vision"
-  | "Hackathons & Internships";
+  | "AI Systems";
 
 export interface ShowcaseItem {
   number: string;
@@ -39,7 +39,14 @@ export interface ShowcaseItem {
   overview: string;
   highlights: string[];
   githubUrl?: string;
+  liveUrl?: string;
   context: string;
+}
+
+export interface HackathonEntry {
+  year: string;
+  name: string;
+  outcome: string;
 }
 
 export const PROFILE = {
@@ -119,7 +126,25 @@ export const CATEGORIES: ProjectCategory[] = [
   "Agentic AI",
   "Developer Tools",
   "Computer Vision",
-  "Hackathons & Internships",
+  "AI Systems",
+];
+
+export const HACKATHONS: HackathonEntry[] = [
+  {
+    year: "2026",
+    name: "Adobe Unlocked Hackathon",
+    outcome: "Cleared the technical screening examination and advanced to Round 2.",
+  },
+  {
+    year: "2026",
+    name: "Amazon ML Challenge",
+    outcome: "Competed as a team participant on applied machine learning modeling (results awaited).",
+  },
+  {
+    year: "2026",
+    name: "Amazon Developer Hackathon (Build, Ship, Shape)",
+    outcome: "Architected, built, and submitted LifeOS — Agentic Command Center.",
+  },
 ];
 
 export const SHOWCASE_ITEMS: ShowcaseItem[] = [
@@ -171,7 +196,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     number: "03",
     title: "Interactive Skill Enhancer",
     category: "Computer Vision",
-    year: "2025",
+    year: "2026",
     context: "Full-Stack Assistive AI & 3D Avatar Platform",
     subtitle: "Adaptive learning platform with facial-expression feedback, voice interaction, and caregiver reports.",
     stack: ["Python", "FastAPI", "React", "MongoDB", "TensorFlow/Keras", "OpenCV", "Docker", "Godot"],
@@ -188,47 +213,73 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       "Containerized services with Docker Compose for reproducible local deployment.",
     ],
     githubUrl: "https://github.com/ruchithaaluri/interactive-skill-enhancer",
+    liveUrl: "https://interactive-skill-enhancer.vercel.app",
   },
   {
     number: "04",
-    title: "Google Cloud Generative AI Internship",
-    category: "Hackathons & Internships",
+    title: "Decision Intelligence Core",
+    category: "AI Systems",
     year: "2026",
-    context: "SmartBridge · Virtual Internship",
-    subtitle: "Two-month applied training across LLMs, Retrieval-Augmented Generation, and Vertex AI.",
-    stack: ["Generative AI", "LLMs", "RAG", "Vertex AI", "Responsible AI"],
+    context: "GitHub Featured · Autonomous Decision Platform",
+    subtitle: "ML anomaly detection, epistemic uncertainty scoring, safety guardrails, and explainable AI.",
+    stack: ["TypeScript", "React", "FastAPI", "Machine Learning", "WebSockets", "Explainable AI"],
     metrics: [
-      { value: "2 mos", label: "Intensive program" },
-      { value: "4", label: "Google Cloud credentials" },
-      { value: "RAG", label: "Applied retrieval architecture" },
+      { value: "Real-time", label: "WebSocket observability" },
+      { value: "XAI", label: "Explainable decision engine" },
+      { value: "Audit trails", label: "Human oversight & escalation" },
     ],
     overview:
-      "Completed the SmartBridge – Google Cloud Generative AI virtual internship featuring technical sessions, hands-on assignments, assessments, and applied project work.",
+      "Built an adaptive decision intelligence platform designed for high-stakes operational environments, pairing anomaly detection and multi-factor confidence estimation with dynamic escalation policies.",
     highlights: [
-      "Built Retrieval-Augmented Generation (RAG) workflows and structured prompt pipelines grounded in domain documents.",
-      "Earned four Google certifications: Prompt Design in Vertex AI, Introduction to Large Language Models, Introduction to Generative AI, and Introduction to Responsible AI.",
+      "Combined data quality ingestion scoring, ML anomaly detection, and epistemic uncertainty bounds to prevent overconfident autonomous actions.",
+      "Engineered safety guardrails, Explainable AI (XAI) rationale generation, and continuous feedback-driven model adaptation.",
+      "Built a FastAPI + WebSocket backend paired with a React observability dashboard and full decision audit trails.",
     ],
+    githubUrl: "https://github.com/ruchithaaluri/Decision_intelligence_core",
   },
   {
     number: "05",
-    title: "Adobe Unlocked & Amazon ML Challenge",
-    category: "Hackathons & Internships",
+    title: "Voice-Based Concept Understanding Analyzer",
+    category: "AI Systems",
     year: "2026",
-    context: "National Engineering & ML Competitions",
-    subtitle: "Cleared screening to reach Round 2 of Adobe Unlocked and competed in Amazon ML Challenge.",
-    stack: ["Machine Learning", "Python", "Algorithms", "Rapid Prototyping"],
+    context: "GitHub Featured · Speech & Semantic Evaluation AI",
+    subtitle: "Evaluates spoken concept mastery and delivery fluency using Whisper, Sentence-BERT, and Librosa.",
+    stack: ["Python", "OpenAI Whisper", "Sentence-BERT", "Librosa", "Streamlit", "PDF Reports"],
     metrics: [
-      { value: "Round 2", label: "Adobe Unlocked 2026" },
-      { value: "3", label: "Major 2026 hackathons" },
-      { value: "Elite+Gold", label: "NPTEL Python certification" },
+      { value: "0–100", label: "Weighted mastery score" },
+      { value: "2 modes", label: "Concept & fluency analysis" },
+      { value: "Whisper", label: "Speech-to-text + SBERT NLP" },
     ],
     overview:
-      "Active competitive builder across national machine learning and product engineering hackathons alongside algorithmic problem solving on LeetCode, CodeChef, and HackerRank.",
+      "Created an AI evaluation platform that analyzes spoken explanations to measure conceptual clarity, semantic accuracy, reasoning, and speech fluency rather than simple keyword matching.",
     highlights: [
-      "Adobe Unlocked Hackathon 2026: Cleared the technical screening examination and advanced to Round 2.",
-      "Amazon ML Challenge 2026: Competed as a team participant on applied ML modeling (results awaited).",
-      "Amazon Developer Hackathon (Build, Ship, Shape): Architected and submitted LifeOS — Agentic Command Center.",
+      "Integrated OpenAI Whisper transcription with Sentence-BERT semantic similarity scoring against reference domain concepts.",
+      "Extracted acoustic and delivery metrics via Librosa—tracking filler words, pause ratio, words-per-minute, pitch, and energy with waveform visualizations.",
+      "Generated structured 0–100 evaluation breakdowns and downloadable PDF reports for learners and interviewers.",
     ],
+    githubUrl: "https://github.com/ruchithaaluri/voice-based-concept-understanding-analyzer",
+  },
+  {
+    number: "06",
+    title: "Adaptive Interview AI",
+    category: "Agentic AI",
+    year: "2026",
+    context: "GitHub Featured · Dynamic Technical Interview Agent",
+    subtitle: "Personalized AI technical interview platform that adapts difficulty and follow-ups in real time.",
+    stack: ["TypeScript", "React", "Express.js", "Vite", "Tailwind CSS", "Recharts"],
+    metrics: [
+      { value: "Adaptive", label: "Real-time difficulty scaling" },
+      { value: "Memory", label: "Context-aware follow-ups" },
+      { value: "Analytics", label: "Topic mastery tracking" },
+    ],
+    overview:
+      "Built an adaptive technical interview agent that plans personalized sessions from candidate profiles, evaluates answers in real time, and generates targeted follow-up questions with performance analytics.",
+    highlights: [
+      "Implemented stateful interview planning, conversation memory, and automated answer evaluation across multi-topic technical curricula.",
+      "Built a React + TypeScript frontend with Recharts mastery visualizations and actionable final interview recommendations.",
+      "Connected to an Express.js API managing candidate profiles, interview state, and AI feedback loops.",
+    ],
+    githubUrl: "https://github.com/ruchithaaluri/Adaptive-interview-ai",
   },
 ];
 

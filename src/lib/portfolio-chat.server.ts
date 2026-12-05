@@ -1,5 +1,6 @@
 import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
 import {
+  HACKATHONS,
   PROFILE,
   SHOWCASE_ITEMS,
   STATS,
@@ -23,16 +24,20 @@ function buildResumeInstructions(): string {
   const timelineText = TIMELINE.map(
     (t) => `${t.period} — ${t.role} at ${t.org}${t.detail ? ` (${t.detail})` : ""}`,
   ).join("\n");
+  const hackathonsText = HACKATHONS.map(
+    (h) => `${h.year} — ${h.name}: ${h.outcome}`,
+  ).join("\n");
   const projectsText = SHOWCASE_ITEMS.map(
     (p) =>
-      `${p.number}. ${p.title} (${p.category}, ${p.year}) — ${p.subtitle}\nOverview: ${p.overview}\nHighlights: ${p.highlights.join(" ")}\nStack: ${p.stack.join(", ")}${p.githubUrl ? `\nGitHub: ${p.githubUrl}` : ""}`,
+      `${p.number}. ${p.title} (${p.category}, ${p.year}) — ${p.subtitle}\nOverview: ${p.overview}\nHighlights: ${p.highlights.join(" ")}\nStack: ${p.stack.join(", ")}${p.githubUrl ? `\nGitHub: ${p.githubUrl}` : ""}${p.liveUrl ? `\nLive Demo: ${p.liveUrl}` : ""}`,
   ).join("\n\n");
   const linksText = PROFILE.socials.map((s) => `${s.label}: ${s.href}`).join("\n");
 
   return [
     `You are the portfolio assistant for ${PROFILE.name}, a B.Tech Artificial Intelligence and Machine Learning student.`,
     "Answer recruiter and visitor questions concisely, warmly, and accurately using ONLY the verified facts below.",
-    "If asked something not covered in the resume, say so honestly and suggest reaching out via email.",
+    "You can answer questions about any part of her portfolio: her 6 featured projects, GitHub work, internship experience, hackathons, education, certifications, skills, resume download, and contact details.",
+    "If asked something not covered in the portfolio or resume, say so honestly and suggest reaching out via email.",
     "PRIVACY RULE: Never share or invent a phone number. For contact, share only her email and public profile links.",
     "Keep answers crisp (2 to 4 sentences or short plain-text bullets) unless the visitor asks for deep technical detail. Avoid heavy Markdown syntax.",
     "",
@@ -51,7 +56,10 @@ function buildResumeInstructions(): string {
     "Education, Experience & Certifications:",
     timelineText,
     "",
-    "Projects & Highlights:",
+    "Hackathons & Competitions:",
+    hackathonsText,
+    "",
+    "Featured Projects:",
     projectsText,
   ].join("\n");
 }

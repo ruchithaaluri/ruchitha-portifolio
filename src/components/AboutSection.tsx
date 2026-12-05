@@ -1,5 +1,5 @@
-import portraitAsset from "@/assets/ruchitha-portrait.png.asset.json";
-import { PROFILE, SKILL_BARS, TECH_STACK, TIMELINE } from "@/data/portfolio";
+import aboutPortraitAsset from "@/assets/ruchitha-about-portrait.png.asset.json";
+import { HACKATHONS, PROFILE, SKILL_BARS, TECH_STACK, TIMELINE } from "@/data/portfolio";
 
 export function AboutSection() {
   return (
@@ -13,8 +13,8 @@ export function AboutSection() {
           <div className="lg:col-span-5">
             <div className="overflow-hidden border border-border/70 bg-surface">
               <img
-                src={portraitAsset.url}
-                alt="Ruchitha Aluri monochrome editorial portrait"
+                src={aboutPortraitAsset.url}
+                alt="Ruchitha Aluri seated at studio desk editorial portrait"
                 className="aspect-[4/5] w-full object-cover object-top grayscale contrast-105"
               />
             </div>
@@ -89,6 +89,9 @@ export function AboutSection() {
             </div>
 
             <div className="mt-12 border-t border-border">
+              <p className="pt-8 pb-3 text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
+                Experience, Education &amp; Certifications
+              </p>
               {TIMELINE.map((entry) => (
                 <div
                   key={entry.role}
@@ -106,6 +109,26 @@ export function AboutSection() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-10">
+              <p className="pb-3 text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
+                Hackathons &amp; Competitions
+              </p>
+              <div className="border-t border-border">
+                {HACKATHONS.map((hack) => (
+                  <div
+                    key={hack.name}
+                    className="grid grid-cols-1 gap-2 border-b border-border py-4 sm:grid-cols-[140px_1fr] sm:gap-6"
+                  >
+                    <span className="text-sm text-muted-foreground">{hack.year}</span>
+                    <div>
+                      <p className="text-base font-medium text-foreground">{hack.name}</p>
+                      <p className="mt-0.5 text-sm text-muted-foreground">{hack.outcome}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
