@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import portraitAsset from "@/assets/ruchitha-portrait.png.asset.json";
-import resumeAsset from "@/assets/ruchitha-aluri-resume.pdf.asset.json";
+import resumeAsset from "@/assets/ruchitha-aluri-resume-clean.pdf.asset.json";
 import { AboutSection } from "@/components/AboutSection";
 import { AskAssistant } from "@/components/AskAssistant";
 import { ContactSection } from "@/components/ContactSection";
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Explore LifeOS, Snapdragon LocalOps AI, Interactive Skill Enhancer, and Google Cloud GenAI work by Ruchitha Aluri.",
+          "Explore six engineering projects spanning agentic AI, computer vision, speech analysis, and full-stack software by Ruchitha Aluri.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

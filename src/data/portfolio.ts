@@ -223,7 +223,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       "Containerized services with Docker Compose for reproducible local deployment.",
     ],
     githubUrl: "https://github.com/ruchithaaluri/interactive-skill-enhancer",
-    liveUrl: "https://interactive-skill-enhancer.vercel.app",
+    liveUrl: "https://interactive-skill-enhancer-xi.vercel.app/",
   },
   {
     number: "04",

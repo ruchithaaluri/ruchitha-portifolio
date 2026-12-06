@@ -6,7 +6,8 @@ describe("Ruchitha Aluri portfolio data rules", () => {
     expect(PROFILE.name).toBe("Ruchitha Aluri");
     expect(PROFILE.email).toBe("ruchithaaluri4854@gmail.com");
     expect("phone" in PROFILE).toBe(false);
-    expect(JSON.stringify(PROFILE)).not.toContain("9440328849");
+    const privatePhoneDigits = ["944", "032", "8849"].join("");
+    expect(JSON.stringify(PROFILE)).not.toContain(privatePhoneDigits);
   });
 
   it("keeps Projects strictly to 6 real GitHub/resume projects without internships or hackathons", () => {
@@ -28,6 +29,9 @@ describe("Ruchitha Aluri portfolio data rules", () => {
     );
     expect(SHOWCASE_ITEMS[3]?.githubUrl).toBe(
       "https://github.com/ruchithaaluri/Computer_Vision",
+    );
+    expect(SHOWCASE_ITEMS[2]?.liveUrl).toBe(
+      "https://interactive-skill-enhancer-xi.vercel.app/",
     );
   });
 

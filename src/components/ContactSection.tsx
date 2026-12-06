@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUp, Check, Copy, Download, Mail, MapPin } from "lucide-react";
 import { toast } from "sonner";
-import resumeAsset from "@/assets/ruchitha-aluri-resume.pdf.asset.json";
+import resumeAsset from "@/assets/ruchitha-aluri-resume-clean.pdf.asset.json";
 import { CONTACT_TOPICS, PROFILE } from "@/data/portfolio";
 
 export function ContactSection() {

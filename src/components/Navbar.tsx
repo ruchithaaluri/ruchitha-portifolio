@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Download, Github, Linkedin, Menu, X } from "lucide-react";
-import resumeAsset from "@/assets/ruchitha-aluri-resume.pdf.asset.json";
+import resumeAsset from "@/assets/ruchitha-aluri-resume-clean.pdf.asset.json";
 import { PROFILE } from "@/data/portfolio";
 
 const NAV_ITEMS = [
