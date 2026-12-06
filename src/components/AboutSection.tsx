@@ -1,4 +1,4 @@
-import aboutPortraitAsset from "@/assets/ruchitha-editorial-about.png.asset.json";
+import aboutPortraitAsset from "@/assets/ruchitha-about-headshot.png.asset.json";
 import { HACKATHONS, PROFILE, SKILL_BARS, TECH_STACK, TIMELINE } from "@/data/portfolio";
 
 export function AboutSection() {
@@ -14,7 +14,7 @@ export function AboutSection() {
             <div className="overflow-hidden border border-border/70 bg-surface">
               <img
                 src={aboutPortraitAsset.url}
-                alt="Ruchitha Aluri minimalist monochrome studio portrait"
+                alt="Ruchitha Aluri black-and-white studio headshot in a black blazer and white shirt"
                 className="aspect-[4/5] w-full object-cover object-top grayscale contrast-105"
               />
             </div>
